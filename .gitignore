@@ -5,3 +5,5 @@ target
 .settings/
 .idea
 build.rc
+config.bat
+node_modules
