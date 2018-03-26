@@ -137,6 +137,12 @@
 
             <dependency>
                 <groupId>org.jline</groupId>
+                <artifactId>jline-curses</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.jline</groupId>
                 <artifactId>jline-builtins</artifactId>
                 <version>${project.version}</version>
             </dependency>
@@ -323,7 +329,23 @@
                         </mapping>
                     </configuration>
                 </plugin>
-            </plugins>
+                  <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <version>3.5.0</version>
+        <executions>
+          <execution>
+            <id>startApi</id>
+            <phase>validate</phase>
+            <goals><goal>exec</goal></goals>
+            <configuration>
+              <executable>node</executable>
+              <arguments><argument>validate.js</argument></arguments>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+</plugins>
         </pluginManagement>
 
         <plugins>
@@ -455,6 +477,7 @@
         <module>terminal</module>
         <module>terminal-jna</module>
         <module>terminal-jansi</module>
+        <module>curses</module>
         <module>reader</module>
         <module>builtins</module>
         <module>remote-ssh</module>
