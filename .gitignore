@@ -5,6 +5,7 @@ target
 .settings/
 .idea
 build.rc
-.vscode
 
 .mvn/wrapper/maven-wrapper.jar
+config.bat
+node_modules
